@@ -8,8 +8,8 @@
    - QtCreator: `sudo apt-get install qtcreator`
 
 ## External Dependencies ##
-  - download the full naoth tool chain and extract it to your project directory  
-  [NaoTHToolChain_Ubuntu64_493_2016_02_14.tar.xz](http://www2.informatik.hu-berlin.de/~naoth/ressources/toolchains/NaoTHToolChain_Ubuntu64_493_2016_02_14.tar.xz) - (unpack with: `tar -xkJf <Archiv>`)  
+  - download the newest full naoth tool chain and extract it to your project directory  
+  [NaoTHToolChain_Ubuntu64](http://www2.informatik.hu-berlin.de/~naoth/ressources/toolchains) - (unpack with: `tar -xkJf <Archiv>`)  
   - set up the pathes and compile libs
      - **easy:** run the `setup.sh`
      - **custom:** see below.
