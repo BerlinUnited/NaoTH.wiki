@@ -1,16 +1,13 @@
 ## Build Tools ##
-
-### Build Tools (Windows) ###
- 1. Installing *Microsoft Visual Studio 2010* and *Microsoft Visual Studio 2010 Service Pack 1*
-   - **Note:** The project is optimized for VS2010 and VS2013 it is therefore recommended to use it.
+ 1. Installing Microsoft Visual Studio 2013
+   - **Note:** The project is optimized for VS2013 it is therefore recommended to use it.
    - **Note:** it's possible to update the Solution to newer version with ``<PATH_TO/devenv.exe> SolutionFile | ProjectFile /upgrade`` but our project is not guaranteed to work with newer Visual Studio Versions.
    - **Configure:** After a fresh installation you should adjust following configurations
       - change tab size and indent size to 2 and enable "Insert Spaces" here  ``Tools->Options->Text Editor->C++->Tabs``
-      - "Disable External Dependencies" like [here](https://blogs.msdn.microsoft.com/raulperez/2010/03/19/visual-c-intellisense-options-on-visual-studio-2010/)
-      - enable the "Build"-toolbar (richt klick on the top toolbar) 
+      - enable the "Build"-toolbar (right klick on the top toolbar) 
 
  2. Cygwin:
-   - If you like to use linux like ssh+sftp connection, you need to install Cygwin
+   - If you like to use a linux like ssh+sftp connection, you need to install Cygwin
    - Get [cygwin](http://www.cygwin.com)
    - Install cygwin, for example to `C:\cygwin`
      - **Required**: Select the package *make* for installation
@@ -23,9 +20,9 @@
 
 ## External Dependencies ##
 - download the full NaothToolChain and extract it to your `<NaoTH-Projekt/NaoTHToolchain>`
-   [NaoTHToolChain_VS2010_493_2016_02_19.exe](http://www2.informatik.hu-berlin.de/~naoth/ressources/toolchains/NaoTHToolChain_VS2010_493_2016_02_19.exe) - for Visual Studio 2010
-  [NaoTHToolChain_VS2013_493_2016_11_09.exe](https://www2.informatik.hu-berlin.de/~naoth/ressources/toolchains/NaoTHToolChain_VS2013_493_2016_11_09.exe) - for Visual Studio 2013
-- set up the pathes
+ - you can either checkout the Windows Toolchain Repo (internal) or use the archive provided alongside the [NaoTH release](https://github.com/BerlinUnited/NaoTH/releases).
+
+- set up the paths
   - **easy:** run the `setup.bat` as Administrator
   - **custom:** see below.
 - switch to `NaoTH-Projekt/NaoTH-Repo/NaoTHSoccer/Make`  
@@ -39,43 +36,28 @@
   - download the template file [projectconfig.user.lua](http://www2.informatik.hu-berlin.de/~naoth/ressources/toolchains/projectconfig.user.lua)
   - copy it to the `<repository>/NaoTHSoccer/Make`
   - if a path is set to `nil` in `projectconfig.user.lua` it will be ignored, so, you have to set only those which you really need
-  - **Note**: you have to copy this file to every repository
 
 ### Setup for NaoSMAL ###
-If you want compile the NaoSMAL lib, you need the naoqi toolchain (https://community.aldebaran.com/en/resources/software). Extract the files and put them somewhere "appropriate", e.g. to the `NaoTHToolChain/toolchain_nao` directory.
-Now you can add the path in your `projectconfig.user.lua` to the variable `AL_DIR`. For example:
+If you want compile the NaoSMAL lib, you need the naoqi toolchain (https://community.aldebaran.com/en/resources/software). 
+`Download the C++ SDK 2.1.4 Linux32` and extract the files and put them somewhere "appropriate", e.g. to the `NaoTHToolChain/toolchain_nao` directory. Now you can add the path in your `projectconfig.user.lua` to the variable `AL_DIR`. For example:
 ```
-AL_DIR = NAO_CTC .. "/naoqi-sdk-2.1.2.17-linux32/"
+AL_DIR = NAO_CTC .. "/naoqi-sdk-2.1.4.13-linux32/"
 ```
 
 ## Known Issues ##
- - Windows, Visual Studio 2010
-   - Issue: everything compiles, but the linker gives the following error:
-``
-LINK : fatal error LNK1123: Fehler bei der Konvertierung in COFF: Datei ist ungültig oder beschädigt.
-``
-   - Solution:
-     - installing the Service Pack 1 for Visual Stusio 2010 should help
-     - if not, the only known solution is to *completely uninstall and install Visual Studio 2010 plus Service Pack 1*
-
-- Premake4 is not found
- - happens if your PATH is exceeding the 1024 character limit if PATH is set with setup.bat
- - Solution add it manualy to the Path  
+- Premake5 is not found
+  - can happen if your PATH is exceeding the 1024 character limit if PATH is set with setup.bat
+  - Solution add it manualy to the Path  
 
 Tools Setup
 ==========
 ### Smartgit ###
-- **Note** In our team we only support the Smartgit Client
-- Download [Smartgit](http://www.syntevo.com/smartgithg/download)
+- **Note** In our team we only support the [Smartgit Client](http://www.syntevo.com/smartgithg/download)
 
 ### NetBeans ###
-- **Note:** NetBeans is used for our Java-based projects, such as RobotControl, Motion Editor, XabslEditor.
-- **Note:** Additionally [Java3D](http://www.oracle.com/technetwork/java/javase/overview/index-jsp-138252.html) is needed for RobotControl to fully function
-
-- Download and install [NetBeans](http://www.netbeans.org) 
-   - **Important** Select the Java Version you want to use during installation, otherwise Netbeans has problems finding 
-java
-   - For the Video Analyzer Tool Java 8 is needed and in Windows the Windows Media Feature Pack needs to be installed (only if you have a N or KN Version of Windows)
+- We use [NetBeans](http://www.netbeans.org) for our Java-based projects, such as RobotControl, Motion Editor, XabslEditor.
+- **Note:** Additionally [Java3D](http://www.oracle.com/technetwork/java/javase/overview/index-jsp-138252.html) is needed for some RobotControl dialogs.
+- **Note** For the Video Analyzer Tool Java 8 is needed and if you have a N or KN Version of Windows the Windows Media Feature Pack needs to be installed.
 - Import Projects
  	- start Netbeans 
  	- File->Import Project `<NaoTH-Projekt>`/Naoth-Repo/NaoSCP
@@ -83,13 +65,20 @@ java
  	- File->Import Project `<NaoTH-Projekt>`/Naoth-Repo/RobotControl/RobotConnector
  	- File->Import Project `<NaoTH-Projekt>`/Naoth-Repo/RobotControl/RobotControlGUI
  	
-## XABSL-Editor ##
-- Clone Xabsl-Editor Repository: https://github.com/BerlinUnited/xabsleditor to `<NaoTH-Projekt>/XabslEditor`
+### XABSL-Editor ###
+- For editing and compiling the robots behavior
+- clone: `git clone https://github.com/BerlinUnited/xabsleditor.git`
+- load the Netbeans project from `xabsleditor` and run the application
+  
+- manual (after the project was loaded once with netbeans):
+  - change dir `cd xabsleditor`
+  - `ant -f ./ -Dnb.internal.action.name=rebuild clean jar`
+  - run: `java -jar dist/xabsleditor.jar`
 
-## Python ##
+### Python ###
    - We recommend the [Anaconda Distribution](https://www.continuum.io/downloads)
-      - It comes with numpy, matplotlib,setup-tools,pip etc.
-   - Additionally you need the python protobuf package. Install it with: `pip install protobuf`. 
-   - Todo: write about anaconda-envs
-   - Todo: anaconda-envs and pyCharm
+      - It comes with numpy, matplotlib, setup-tools, pip etc.
+   - Additionally you need to install the naoth package.
+     - run `pip install -e naoth` in the `<repository>/Utils/py` this will install protobuf as well 
+   
  
