@@ -1,5 +1,3 @@
-Short overview of the NaoTH project for newcomers:  
-
 ### Basic ###
 1. [NaoTH Setup](NaoTH-Setup)
 2. [Generate Project Files and Build](Generate-Project-Files-and-Build)
