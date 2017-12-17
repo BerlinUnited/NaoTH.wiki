@@ -9,8 +9,6 @@
 4. [Set up the Binary on the Nao](Setup-the-Binary-on-the-Nao)
 5. [Simspark Setup](Simspark-Setup)
 
-***
-
 ### NaoTH Tutorials ###  
 **Setup**  
 [BuildYourOwnCrossCompiler](BuildYourOwnCrossCompiler)  
