@@ -1,3 +1,4 @@
+**NOTE: This guide is experimental and might not work on your mac**
 ## Compile the project (macOS) ##
 Install the following software with the package manager of your choice 
 (examples given in [MacPorts](http://www.macports.org))
@@ -7,13 +8,21 @@ Install the following software with the package manager of your choice
   - zlib: `sudo port install zlib`
   - glib2: `sudo port install glib2`
   - opencv: `sudo port install opencv`
-  - premake4: download [here](https://premake.github.io/download.html#v4)
-    (version 4.4 needed - MacPorts only provides version 4.3, which is insufficient)
+    **Note:** MacPorts already installs opencv 3.2 or higher, but we need version 3.1.
+    That is why you need to execute the following commands instead:
+    - `cd /tmp`
+    - `git clone --single-branch https://github.com/macports/macports-ports`
+    - `cd macports-ports`
+    - `git checkout e5594bd1cae69afb0dcba118cb0f842ff37bef41`
+    - `cd graphics/opencv`
+    - `sudo port install`
+  - [premake5](https://premake.github.io/download.html)
+
 
 To compile the project, now do the following:
 
-1. download the full NaoTH toolchain and extract it to your project directory  
-  [NaoTHToolChain_Ubuntu64_493_2016_02_14.tar.xz](http://www2.informatik.hu-berlin.de/~naoth/ressources/toolchains/NaoTHToolChain_Ubuntu64_493_2016_02_14.tar.xz) (unpack with: `tar -xzf <archive>`)  
+1. download the latest full NaoTH toolchain and extract it to your project directory  
+  [NaoTHToolChain_Ubuntu64_xxx_xxx_xx_xx.tar.xz](http://www2.informatik.hu-berlin.de/~naoth/ressources/toolchains/) (unpack with: `tar -xzf <archive>`)  
 2. run `setup.sh`
   - skip glib and opencv, those two are installed by your preferred package manager (MacPort's for example)
   - skip sfsexp, we will have to install it manually next
@@ -53,9 +62,9 @@ To compile the project, now do the following:
       - `/usr/local/lib/`
     
     **Note:** if glib2, opencv or sfsexp have been installed to a different path, you need to change it accordingly, of course
-  - run `premake4 gmake` if you wish you use make
-  - run `premake4 xcode4` if you wish to use Xcode
-  - run `premake4 qtc27` if you wish to use QT Creator 
+  - run `premake5 gmake` if you wish you use make
+  - run `premake5 xcode4` if you wish to use Xcode
+  - run `premake5 qtc27` if you wish to use QT Creator 
 
   **Note:** the generated make/project files are in `<repository>/NaoTHSoccer/build`
 6. compile everything via `make`, in Xcode or in QT Creator
@@ -67,7 +76,7 @@ Install the following software with the package manager of your choice
  - devIL: `sudo port -s install libdevil`
    - The build will fail. When it fails, go to
 `/opt/local/var/macports/build/_opt_local_var_macports_sources_rsync.macports.org_release_tarballs_ports_devel_libdevil/libdevil/work/devil-1.7.8/src-IL/src`
-   - inside `il_jp.c` search for every occurence of `uchar` and change it to `unsigned char`
+   - inside `il_jp.c` search for every occurence of `uchar` and change it to `unsigned char` (newer versions of libdevil use the file 'il_jp2.c' instead of 'il_jp.c')
    - now type `sudo port -s install libdevil` again
  - freetype2: `sudo port install freetype`
  - boost: `sudo port -s install boost`

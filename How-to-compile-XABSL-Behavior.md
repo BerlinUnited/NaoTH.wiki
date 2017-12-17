@@ -2,7 +2,7 @@ XABSL stands for [Extensible Agent Behavior Specification Language](http://www.x
 
 ## XabslEditor ##
 
- 1. The XabslEditor is a graphical editor for the XABSL. It is implemented in Java and should run on every platform that supports Java (Windows, Linux, Mac, ...). The source and the precompiled binary (*.jar) of the XabslEditor can be downloaded [here](https://launchpad.net/xabsleditor). The source is organized in a NetBeans project. Download the source and build it in NetBeans or download the binary directly and run the XabslEditor. 
+ 1. The XabslEditor is a graphical editor for the XABSL. It is implemented in Java and should run on every platform that supports Java (Windows, Linux, Mac, ...). The source and the precompiled binary (*.jar) of the XabslEditor can be downloaded [here](https://github.com/BerlinUnited/xabsleditor). The source is organized in a NetBeans project. Download the source and build it in NetBeans or download the binary directly and run the XabslEditor. 
 
  2. Set default compilation path
     in XabslEditor click `Edit->Options`
@@ -26,7 +26,7 @@ The compiler creates a file with the name behavior-ic.dat and copy it to the dir
 
 ## Note ##
 
-To Speed up the compilation process you can install Ruby 1.8.7
+To speed up the compilation process you can install Ruby 1.8.7
 For Windows use the installer provided here: http://rubyinstaller.org/downloads/archives
 
 If you add Ruby to you Windows PATH during the installation proess you can later use the compileGame and compileBehavior scripts to compile the behavior via cygwin.

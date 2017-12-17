@@ -1,82 +1,111 @@
-### Build Tools (Linux) ###
- 1. Install the following software with your package manager of your distribution
-   - Java (JDK) 8,(OpenJDK 9 doesn't work with Netbeans yet
-   - JavaFX `sudo apt-get install openjfx` (if openjdk is installed, JavaFX ships with Oracle Java)
-   - gcc, g++ and make: `sudo apt-get install build-essential`
-   - cmake: `sudo apt-get install cmake`
-   - zlib: `sudo apt-get install zlib1g-dev`
-   - QtCreator: `sudo apt-get install qtcreator`
+## Dependencies ##
+1. Install the following software with your package manager of your distribution
 
-## External Dependencies ##
-  - download the newest full naoth tool chain and extract it to your project directory  
-  [NaoTHToolChain_Ubuntu64](http://www2.informatik.hu-berlin.de/~naoth/ressources/toolchains) - (unpack with: `tar -xkJf <Archiv>`)  
-  - set up the pathes and compile libs
-     - **easy:** run the `setup.sh`
-     - **custom:** see below.
-  - download the xabsl-compiler and extract it to `NaoTHToolChain/toolchain_native/extern`
-   [xabsl-compiler](http://www2.informatik.hu-berlin.de/~naoth/ressources/toolchains/xabsl-compiler.zip)
-  - switch to `<repository>/NaoTHSoccer/Make`  
-    - run `premake4 qtc` to generate your Qt Creator project files  
-      **Note:** the generated project files are in `<repository>/NaoTHSoccer/build`
-    - open the files `NaoTHSoccer.creator` and `LogSimulator.creator`in QtCreator (open QtCreator with bash)
-  - now you are ready to compile and run the project
-    - newer glib versions may cause deprecated-declaration warnings. Add -Wno-deprecated-declarations to buildoptions in `<repository>/NaoTHSoccer/Make/premake4.lua` (line 109)
+  - Java (JDK) 8 `openjdk-8-jre`
+    - _OpenJDK 9 doesn't work with Netbeans yet (Dec. 17)_
+  - JavaFX `openjfx`
+    - _if openjdk is installed, JavaFX ships with Oracle Java_
+  - gcc, g++ and make: `build-essential`
+  - cmake: `cmake`
+  - zlib: `zlib1g-dev`
+  - Git: `git`
+  - QtCreator: `qtcreator`
+  - Netbeans: `netbeans`
 
-(optinal) Manual Path configuration  
-  There are two possibilities to configure the needed paths: environment variables or config file. To set up the manual math configuration with a config file follow these steps:
-  - download the template file [projectconfig.user.lua](http://www2.informatik.hu-berlin.de/~naoth/ressources/toolchains/projectconfig.user.lua)
-  - copy it to the `<repository>/NaoTHSoccer/Make`
+  ```sudo apt-get install openjdk-8-jre openjfx build-essential cmake zlib1g-dev qtcreator git netbeans```
+
+2. additional, but not required:
+  - Configure cmake build scripts: `cmake-curses-gui`
+
+## Toolchain ##
+1. check out the latest Toolchain from the LinuxToolchain repository
+  - `git clone --depth 1 https://github.com/BerlinUnited/LinuxToolchain.git`
+
+OR
+
+  - download the latest LinuxToolchain from [https://github.com/BerlinUnited/LinuxToolchain/archive/master.zip](https://github.com/BerlinUnited/LinuxToolchain/archive/master.zip)
+2. after cloning / extracting:
+  - run the `setup.sh`
+
+### (optional) Manual Path configuration ###
+  There are two possibilities to configure the needed paths: environment variables or config file. To set up the manual path configuration with a config file follow these steps:
+  - copy the generated file `projectconfig.user.lua` from the toolchain directory
+  - and copy it to the `<repository>/NaoTHSoccer/Make`
   - if a path is set to `nil` in `projectconfig.user.lua` it will be ignored, so, you have to set only those which you really need
-  - **Note**: you have to copy this file to every repository
-
-### Setup for NaoSMAL ###
-If you want compile the NaoSMAL lib, you need the naoqi toolchain (https://community.aldebaran.com/en/resources/software). Extract the files and put them somewhere "appropriate", e.g. to the `NaoTHToolChain/toolchain_nao` directory.
-Now you can add the path in your `projectconfig.user.lua` to the variable `AL_DIR`. For example:
+  - if you want to use your "own" (another) compiler you can set this here too, e.g.:
+```lua
+-- define "own" compiler
+if premake and premake.gcc then
+	-- premake4
+	premake.gcc.cc     = "/path/to/your/c_compiler"
+	premake.gcc.cxx    = "/path/to/your/c++_ompiler"
+	premake.gcc.ar     = "/path/to/your/ar"
+elseif premake and premake.tools and premake.tools.gcc and premake.tools.gcc.tools then
+	-- premake5
+	premake.tools.gcc.tools.cc     = "/path/to/your/c_compiler"
+	premake.tools.gcc.tools.cxx    = "/path/to/your/c++_compiler"
+	premake.tools.gcc.tools.ar     = "/path/to/your/ar"
+	-- this seems to be necessary in order to have the compiler paths set in the generated Makefile
+	function premake.tools.gcc.gettoolname(cfg, tool)
+		return premake.tools.gcc.tools[tool]
+	end
+end
 ```
-AL_DIR = NAO_CTC .. "/naoqi-sdk-2.1.2.17-linux32/"
-```
 
-## QT - per GUI starten ##
-Damit unter Ubuntu QTCreator die alle Pfade findet wenn man ihn nicht über eine bash Shell startet habe ich die Variablen  
-NAO_CTC="/home/user/Naoth/NaoTHToolChain_Ubuntu64_493/toolchain_nao/"  
-EXTERN_PATH_NATIVE="/home/user/Naoth/NaoTHToolChain_Ubuntu64_493/toolchain_native/extern/"  
+## NaoTH-Project ##
+To work with the actual project, checkout the latest version of the NaoTH project
+  - `git clone https://github.com/BerlinUnited/NaoTH-2015.git`
 
-in die etc/envrionment getan und den dort vorhandenen Systempfad mit  
-/home/user/Naoth/NaoTHToolChain_Ubuntu64_493/toolchain_native/extern/bin:/home/user/Naoth/NaoTHToolChain_Ubuntu64_493/toolchain_native/extern/lib  
+ Afterwards change to the `NaoTHSoccer/Make` directory and execute the following commands:
 
-erweitert. Die entsprechenden Pfade sind natürlich bei jedem anders
+  - `./generate.qtc.sh` to create Qtc project files
+  - `premake5 --protoc gmake` to create protobuf files and Makefiles
+  - `cd ../build && make SimSpark` to create the executable for the simspark simulation
+  - `./compileGame.sh` to compile the naoth project for the robot
 
-Tools Setup
-==========
+If everything is executed without an error, your can start developing new features!
 
-### NetBeans ###
- 1. Download and install *NetBeans* 
-   - http://www.netbeans.org
-   - **Note:** NetBeans is used for our Java-based projects, such as RobotControl, Motion Editor, XabslEditor.
-   - **Note:** Additionally Java3D is needed for RobotControl to fully function
-
-   - **Important** Don't use Netbeans from the package manager it's usually outdated
-   - **Important** Select the Java Version you want to use during installation, otherwise Netbeans has problems finding java
-
-   - The Java SE Version is sufficient and JUnit isn't needed
-   - For the Video Analyzer Tool Java 8 is needed and in Windows the Windows Media Feature Pack needs to be installed (only if you have a N or KN Version of Windows)
- 2. Clone XabslEditor Repo
-	- link siehe repo
-	- clone das Repo in `<ProjectDir>` mit RepoName XabslEditor
- 3. Import Projects
- 	- start Netbeans
- 	- File->Import Project `<ProjectDir>`/Naoth-Repo/NaoSCP
- 	- File->Import Project `<ProjectDir>`/Naoth-Repo/RobotControl/JFXPlugins
- 	- File->Import Project `<ProjectDir>`/Naoth-Repo/RobotControl/RobotConnector
- 	- File->Import Project `<ProjectDir>`/Naoth-Repo/RobotControl/RobotControlGUI
- 	
-## Python ##
-   - We use python 2.7 to analyze our logfiles.
-   - Install python,pip,numpy, matplotlib and setuptools via the package manager. And then install protobuf via pip
-   - **Note** in Ubuntu 16 Python 2.7 has to be manually installed with `apt-get install python`
-
-## Simulators ##
- 1. SimSpark
-   - SimSpark-SPL repository https://github.com/BerlinUnited/SimSpark-SPL
+## Other tools ##
+We use different tools with our project:
+1. **XabslEditor**
+  - For editing and compiling the robots behavior
+  - clone: `git clone https://github.com/BerlinUnited/xabsleditor.git`
+  - load the Netbeans project from `xabsleditor` and run the application
+  - manual (after the project was loaded once with netbeans):
+    - change dir `cd xabsleditor`
+    - `ant -f ./ -Dnb.internal.action.name=rebuild clean jar`
+    - run: `java -jar dist/xabsleditor.jar`
+2. **RobotControl**
+  - For controlling, modify and analyze the nao robot
+  - load the Netbeans project from `RobotControl/RobotControlGUI` and run the application
+    - File->Import Project `<ProjectDir>`/Naoth-Repo/RobotControl/JFXPlugins
+    - File->Import Project `<ProjectDir>`/Naoth-Repo/RobotControl/RobotConnector
+    - File->Import Project `<ProjectDir>`/Naoth-Repo/RobotControl/RobotControlGUI
+  - manual (after the project was loaded once with netbeans):
+    - compile: `ant -f RobotControl/RobotControlGUI -Dnb.internal.action.name=rebuild clean jar`
+    - run: `java -jar RobotControl/RobotControlGUI/dist/RobotControlGUI.jar`
+3. **NaoSCP**
+  - For deploying and setup of the nao robot
+  - load the Netbeans project from `NaoSCP` and run the application
+    - File->Import Project `<ProjectDir>`/Naoth-Repo/NaoSCP
+  - manual (after the project was loaded once with netbeans):
+    - compile: `ant -f NaoSCP -Dnb.internal.action.name=rebuild clean jar`
+    - run: `java -jar NaoSCP/dist/NaoSCP.jar`
+4. **Simspark**
+  - to run a simulated version of our naoth project
+  - SimSpark-SPL repository https://github.com/BerlinUnited/SimSpark-SPL
      (the description for installation can be found in `trunk/spark/INSTALL` and `trunk/rcssserver3d/INSTALL`)
    - Simspark Control Keys: [Simspark Wiki](http://simspark.sourceforge.net/wiki/index.php/Monitor)
+5. **Python**
+ - We use python 2.7 to analyze our logfiles.  
+ - Install python,pip,numpy, matplotlib and setuptools via the package manager. And then install protobuf via pip  
+ - Additionally you need to install the naoth package.  
+   - run `pip install -e naoth` in the `<repository>/Utils/py` this will install protobuf as well  
+ - **Note** in Ubuntu 16 Python 2.7 has to be manually installed with `apt-get install python`  
+
+## Setup for NaoSMAL ##
+If you want compile the NaoSMAL lib, you need the naoqi toolchain (https://community.aldebaran.com/en/resources/software). 
+`Download the C++ SDK 2.1.4 Linux32` and extract the files and put them somewhere "appropriate", e.g. to the `NaoTHToolChain/toolchain_nao` directory. Now you can add the path in your `projectconfig.user.lua` to the variable `AL_DIR`. For example:
+```
+AL_DIR = NAO_CTC .. "/naoqi-sdk-2.1.4.13-linux32/"
+```

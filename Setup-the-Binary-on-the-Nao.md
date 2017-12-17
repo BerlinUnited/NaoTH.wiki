@@ -1,5 +1,3 @@
-**NOTE:** The manual setup tutorial is not tested/updated yet!!!
-
 ## With NaoSCP ##
 NaoSCP is a setup and deployment tool. It has primarily three tasks: (1)
 initialize a new robot, e.g., copy libraries and scripts, (2) set the network
@@ -7,7 +5,7 @@ configuration and (3) deploy naoth binary and configurations to the robot.
 All these tasks can be easily done on a command line as well, the main aim
 for designing NaoSCP were simplification of the deployment process, ensured
 backup of deployed binaries and reduction of the chance of mistakes during
-setup in critical situations, e.g., before a game at the world championship. For more Information see the [2016 Teamreport](http://www2.informatik.hu-berlin.de/~naoth/docs/publications/technical/naoth-report16.pdf)
+setup in critical situations, e.g., before a game at the world championship. For more Information see the [2016 Teamreport](http://www2.informatik.hu-berlin.de/~naoth/docs/publications/technical/naoth-report16.pdf).
 
 ### Deployment Procedure ###
 
@@ -24,21 +22,27 @@ sounds. This way is preferred when deploying software on several robots,
 e.g., setting up a team before a game.
 
 [[https://github.com/BerlinUnited/NaoTH-2015/wiki/images/NaoSCP.png|alt=naoscp]]
-NaoSCP user interface. The log panel on the right display status
+**NaoSCP user interface**: The log panel on the right displays the status
 of the deployment process. The left side contains the panels for the configuration
-of the deployment / setup process: Network configures the network
-setup; NaoTH is used to adjust the configuration relevant for the deployed
+of the deployment / setup process: The Network panel configures the network
+setup. In the NaoTH panel the relevant configurations can be adjusted for the deployed
 binary, e.g., player numbers. The buttons in the left bottom tool bar trigger
 particular deployment and setup actions like writing the network configuration
 the the robot or copying a new binary to a deployment USB stick.
 
-## Manual setup (DRAFT)##
+## Manual setup ##
 Build the binaries for the Nao as described in [Generate Project Files and Build](Generate-Project-Files-and-Build). 
 As the result you should have a library `naosmal.so` and an executable `naoth` in your `NaoTHSoccer/dist`.
 
 ### Copy the binaries on the robot ###
-Connect to the robot as the user `Nao`and copy both binaries to the directory `/home/nao/bin` on the robot.
-Copy command using scp on linux of cygwin (to be executed in the directory `NaoTHSoccer/dist`):
+Connect to the robot as the user `nao` and copy both binaries to the directory `/home/nao/bin` on the robot.
+
+On linux it is possible to mount the robots filesystem to the local machine and copy the files to the appropriate location. Therefore the `sshfs` application had to be installed and afterwards the filesystem can be mounted with:
+```sh
+sshfs nao@192.168.13.66:/ /path/to/local/mountpoint/
+```
+
+In general (linux/cygwin) the scp command can be used to copy files to the robot (to be executed in the directory `NaoTHSoccer/dist`):
 ```sh
 scp ./naosmal.so nao@192.168.13.66:/home/nao/bin
 scp ./naoth nao@192.168.13.66:/home/nao/bin

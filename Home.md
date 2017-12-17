@@ -1,9 +1,19 @@
-NaoTH Setup
-==========
-This setup routine was tested with Windows 7, Windows 8.1, Ubuntu 16.04.1 LTS(64bit), Arch Linux
+Short overview of the NaoTH project for newcomers:  
 
-[Windows Setup](Windows-Setup)
+### Basic ###
+1. [NaoTH Setup](NaoTH-Setup)
+2. [Generate Project Files and Build](Generate-Project-Files-and-Build)
+3. [Compile XABSL Behavior](How-to-compile-XABSL-Behavior)
+4. [Set up the Binary on the Nao](Setup-the-Binary-on-the-Nao)
+5. [Simspark Setup](Simspark-Setup)
 
-[Linux Setup](Linux-Setup)
+***
 
-[MacOS Setup](MacOS-Setup)
+### NaoTH Tutorials ###  
+**Setup**  
+[BuildYourOwnCrossCompiler](BuildYourOwnCrossCompiler)  
+[Git-Hooks](Git-Hooks)  
+[Compile C/C++ for Nao](Compile-C&Cpp-for-the-Nao)  
+
+**Basic Tutorials**  
+[Create a Module](Create-a-Module)  
