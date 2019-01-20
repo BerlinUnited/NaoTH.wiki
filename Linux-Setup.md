@@ -21,12 +21,7 @@
   - Configure cmake build scripts: `cmake-curses-gui`
 
 ## Toolchain ##
-1. check out the latest Toolchain from the LinuxToolchain repository
-  - `git clone --depth 1 https://gitlab.informatik.hu-berlin.de/berlinunited/tools/LinuxToolchain.git`
-
-OR
-
-  - download the latest LinuxToolchain from [https://gitlab.informatik.hu-berlin.de/berlinunited/tools/LinuxToolchain/-/archive/master/LinuxToolchain-master.zip)
+1. you can either checkout the Linux Toolchain Repo (internal) or use the archive provided alongside the NaoTH release.
 2. after cloning / extracting:
   - run the `setup.sh`
 (Note: If you want to use the default path configuration in ~/.profile you have to restart your computer because this file is only read by the login shell and/or your session/window manager during start up)
