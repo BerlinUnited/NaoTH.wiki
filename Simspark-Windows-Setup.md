@@ -1,8 +1,12 @@
 ## Simspark Setup ##
-   - Download [Simspark](http://www2.informatik.hu-berlin.de/~naoth/ressources/simulator) and extract it to `<NaoTH-Projekt>/Simspark`
+   - Download [Simspark](http://www2.informatik.hu-berlin.de/~naoth/ressources/simulator) and extract it to `<NaoTH-Projekt>/Simspark` 
+       - use SimsparkSPL 07.exe
+   - copy naosoccerspl.rb to `C:\Users\<usr>\.simspark`
+   - change `addSoccerVar('SayMsgSize', 128)` to `addSoccerVar('SayMsgSize', 1024)`
    - start the Simpark Simulator by running SimSparkSPL.bat inside the extracted folder
-   - Simspark Control Keys: [Simspark Wiki](http://simspark.sourceforge.net/wiki/index.php/Monitor)
+   - see how to use Simspark [here](https://gitlab.informatik.hu-berlin.de/berlinunited/NaoTH-2018/wikis/SimsparkTutorial)
 
+   
 ## How I compiled Simspark ##
 
 This guide is based on the official docs from the Simspark Wiki. 
@@ -84,5 +88,3 @@ In CMake set the source path to `<Path to SimSpark-SPL Repo>/trunk/rcssserver3d 
 - Build the All_Build target
 - Build Install target. (Needs Admin privileges) 
 
-### Running Simspark ###
-Todo

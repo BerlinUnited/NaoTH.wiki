@@ -7,3 +7,6 @@ This setup routine was tested with Windows 7, Windows 8.1, Ubuntu 16.04.1 LTS(64
 [Linux Setup](Linux-Setup)
 
 [MacOS Setup](MacOS-Setup)
+
+---------
+[Experimental VS Code Setup](vs-code)

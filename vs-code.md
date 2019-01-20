@@ -1,0 +1,2 @@
+- Get Visual Studio Code from the [official Website](https://code.visualstudio.com/?wt.mc_id=DX_841432)
+- Get [cquery Plugin](https://marketplace.visualstudio.com/items?itemName=cquery-project.cquery)

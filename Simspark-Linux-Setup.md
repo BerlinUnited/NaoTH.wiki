@@ -4,7 +4,7 @@ Threre are currently three possibilities to install/using simspark in linux:
 - download the AppImage
 - compile it yourself
 
-## Ubuntu PPA
+## (1) Ubuntu PPA
 
 see https://github.com/BerlinUnited/SimSpark-SPL
 ```shell
@@ -13,7 +13,7 @@ sudo apt-get update
 sudo apt-get install rcssserver3d-spl
 ```
 
-## AppImage
+## (2) AppImage
 - download one of the precompiled AppImage: https://www2.informatik.hu-berlin.de/~naoth/ressources/simulator/
 - make the AppImage executable `chmod a+x ./Simspark_v*.AppImage`
 - execute AppImage via double click or `./Simspark_vX.Y.Z.AppImage`
@@ -21,7 +21,7 @@ sudo apt-get install rcssserver3d-spl
 
 _NOTE: AppImages with an 'm' suffixed version are "modified" Simspark versions, where 'TeamComm' was added to the simspark monitor._
 
-## Compiling
+## (3) From Source
 _Last testet on Ubuntu 16.10 in 2017._
 
 ```shell

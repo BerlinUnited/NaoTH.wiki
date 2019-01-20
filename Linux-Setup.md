@@ -5,27 +5,31 @@
     - _OpenJDK 9 doesn't work with Netbeans yet (Dec. 17)_
   - JavaFX `openjfx`
     - _if openjdk is installed, JavaFX ships with Oracle Java_
+    - for the VideoAnalyzer-Dialog in RobotControl it is evtl. necessary to install `ffmpeg-compat-55` package (Arch)
+        - https://wiki.archlinux.org/index.php/java#JavaFX.27s_MediaPlayer_constructor_throws_an_exception
   - gcc, g++ and make: `build-essential`
   - cmake: `cmake`
   - zlib: `zlib1g-dev`
   - Git: `git`
-  - QtCreator: `qtcreator`
+  - QtCreator: `qtcreator, qt4-qmake libqt4-dev`
   - Netbeans: `netbeans`
+  - for lua: `libreadline-dev`
 
-  ```sudo apt-get install openjdk-8-jre openjfx build-essential cmake zlib1g-dev qtcreator git netbeans```
+  ```sudo apt-get install openjdk-8-jre openjfx build-essential cmake zlib1g-dev qtcreator git netbeans qt4-qmake libqt4-dev libreadline-dev```
 
 2. additional, but not required:
   - Configure cmake build scripts: `cmake-curses-gui`
 
 ## Toolchain ##
 1. check out the latest Toolchain from the LinuxToolchain repository
-  - `git clone --depth 1 https://github.com/BerlinUnited/LinuxToolchain.git`
+  - `git clone --depth 1 https://gitlab.informatik.hu-berlin.de/berlinunited/tools/LinuxToolchain.git`
 
 OR
 
-  - download the latest LinuxToolchain from [https://github.com/BerlinUnited/LinuxToolchain/archive/master.zip](https://github.com/BerlinUnited/LinuxToolchain/archive/master.zip)
+  - download the latest LinuxToolchain from [https://gitlab.informatik.hu-berlin.de/berlinunited/tools/LinuxToolchain/-/archive/master/LinuxToolchain-master.zip)
 2. after cloning / extracting:
   - run the `setup.sh`
+(Note: If you want to use the default path configuration in ~/.profile you have to restart your computer because this file is only read by the login shell and/or your session/window manager during start up)
 
 ### (optional) Manual Path configuration ###
   There are two possibilities to configure the needed paths: environment variables or config file. To set up the manual path configuration with a config file follow these steps:
@@ -33,6 +37,7 @@ OR
   - and copy it to the `<repository>/NaoTHSoccer/Make`
   - if a path is set to `nil` in `projectconfig.user.lua` it will be ignored, so, you have to set only those which you really need
   - if you want to use your "own" (another) compiler you can set this here too, e.g.:
+
 ```lua
 -- define "own" compiler
 if premake and premake.gcc then
@@ -63,7 +68,16 @@ To work with the actual project, checkout the latest version of the NaoTH projec
   - `cd ../build && make SimSpark` to create the executable for the simspark simulation
   - `./compileGame.sh` to compile the naoth project for the robot
 
-If everything is executed without an error, your can start developing new features!
+If everything is executed without an error, you can start developing new features!
+
+### Hints ###
+- in order to execute the projects (DummySimulator/LogSimulator/SimSpark) anywhere, you can set the environment variable `NAOTH_CONFIGDIR` to your `NaoTHSoccer/Config/` path; eg.  
+```export NAOTH_CONFIGDIR=/path/to/NaoTHSoccer/Config/```
+- in order to speedup the compile time you can do the following:
+  - append `-j 4` to every `make` call
+  - set the default numbers of cores `make` should use in your `.bashrc` or `.profile`: `export MAKEFLAGS='-j 4'` 
+  - set `ccache` as your default project compiler as descibred above in *"(optional) Manual Path configuration"*, eg.: `premake.tools.gcc.tools.cc = "ccache gcc"`
+  - use `ccache` by default
 
 ## Other tools ##
 We use different tools with our project:
@@ -95,9 +109,10 @@ We use different tools with our project:
   - to run a simulated version of our naoth project
   - SimSpark-SPL repository https://github.com/BerlinUnited/SimSpark-SPL
      (the description for installation can be found in `trunk/spark/INSTALL` and `trunk/rcssserver3d/INSTALL`)
+    - or download a precompiled AppImage [here](https://www2.informatik.hu-berlin.de/~naoth/ressources/simulator/), make it executable and run it
    - Simspark Control Keys: [Simspark Wiki](http://simspark.sourceforge.net/wiki/index.php/Monitor)
 5. **Python**
- - We use python 2.7 to analyze our logfiles.  
+ - We use python 3.x to analyze our logfiles.  
  - Install python,pip,numpy, matplotlib and setuptools via the package manager. And then install protobuf via pip  
  - Additionally you need to install the naoth package.  
    - run `pip install -e naoth` in the `<repository>/Utils/py` this will install protobuf as well  
