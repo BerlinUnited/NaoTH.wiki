@@ -21,8 +21,7 @@ Install the following software with the package manager of your choice
 
 To compile the project, now do the following:
 
-1. download the latest full NaoTH toolchain and extract it to your project directory  
-  [NaoTHToolChain_Ubuntu64_xxx_xxx_xx_xx.tar.xz](http://www2.informatik.hu-berlin.de/~naoth/ressources/toolchains/) (unpack with: `tar -xzf <archive>`)  
+1. you can either checkout the Linux Toolchain Repo (internal) or use the archive provided alongside the NaoTH release.
 2. run `setup.sh`
   - skip glib and opencv, those two are installed by your preferred package manager (MacPort's for example)
   - skip sfsexp, we will have to install it manually next
