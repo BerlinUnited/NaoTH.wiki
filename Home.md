@@ -9,18 +9,6 @@ Short overview of the NaoTH project for newcomers:
 6. [LogsimulatorJNI](LogsimulatorJNI)
 7. [NAO Hacks and Tricks](nao-hacks-and-tricks)
 
-### Additional Setup
-
-| **Robot** | **Infrastruktur** |
-| ------------- |-------------|
-| [Compile C/C++ for Nao](Compile-C&Cpp-for-the-Nao)   | [Git-Hooks](Git-Hooks) |
-| [Switch to Naoqi](naoqiNaoTH)   | [Toolchain Creation](Toolchain-Creation)   |
-| [Using Python with the Nao](python_nao) | [BuildYourOwnCrossCompiler](BuildYourOwnCrossCompiler) |
-| [Remotecontrol](Remotecontrol)  | [GoPro Setup](GoPro-Setup)   |
-|  | [Creating an AppImage (for SimSpark)](creating_appimage) |
-
-***
-
 ### Tutorials 
 [Create a Module](Create-a-Module)  
 [GoPro Usage](GoPro-Usage)  
