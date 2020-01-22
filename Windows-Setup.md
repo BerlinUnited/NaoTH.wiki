@@ -1,5 +1,5 @@
 ## Dependencies ##
- 1. Installing Microsoft Visual Studio 2013 or greater
+ 1. Installing Microsoft Visual Studio 2013 Community Edition from http://go.microsoft.com/?linkid=9863609
    - **Note:** The project is optimized for VS2013 it is therefore recommended to use it.
    - **Note:** it's possible to update the Solution to newer version with ``<PATH_TO/devenv.exe> SolutionFile | ProjectFile /upgrade`` but our project is not guaranteed to work with newer Visual Studio Versions.
    - **Configure:** After a fresh installation you should adjust following configurations

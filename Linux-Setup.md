@@ -21,7 +21,9 @@
   - Configure cmake build scripts: `cmake-curses-gui`
 
 ## Toolchain ##
-1. you can either checkout the Linux Toolchain Repo (internal) or use the archive provided alongside the NaoTH release.
+1. check out the latest Toolchain from the LinuxToolchain repository
+  - `git clone --depth 1 https://scm.cms.hu-berlin.de/berlinunited/tools/linuxtoolchain
+
 2. after cloning / extracting:
   - run the `setup.sh`
 (Note: If you want to use the default path configuration in ~/.profile you have to restart your computer because this file is only read by the login shell and/or your session/window manager during start up)
@@ -59,7 +61,7 @@ To work with the actual project, checkout the latest version of the NaoTH projec
  Afterwards change to the `NaoTHSoccer/Make` directory and execute the following commands:
 
   - `./generate.qtc.sh` to create Qtc project files
-  - `premake5 --protoc gmake` to create protobuf files and Makefiles
+  - `premake5 --protoc gmake2` to create protobuf files and Makefiles
   - `cd ../build && make SimSpark` to create the executable for the simspark simulation
   - `./compileGame.sh` to compile the naoth project for the robot
 

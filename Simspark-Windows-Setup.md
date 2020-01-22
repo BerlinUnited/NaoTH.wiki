@@ -37,7 +37,7 @@ All libraries should be unpacked in C:\library. This enables Cmake to find the l
 
 3. ODE library
     - Download [ODE library 0.11.1](https://sourceforge.net/projects/opende/files/ODE/0.11.1/ode-0.11.1.zip/download) and unzip to the C:\library\ode.  
-    -  copy a newer version of premake4.exe to C:\library\ode\build. You can get a newer version from the [official website](https://premake.github.io/download.html)  
+    -  copy a newer version of premake4.exe to C:\library\ode\build, otherwise you cant generate projects for visual studio 2013 You can get a newer version from the [official website](https://premake.github.io/download.html)  
     -  Run `premake4 vs2010` in C:\library\ode\build to create the ODE VS2010 project
     -  Open project C:\library\ode\build\vs2010\ode.sln
     - Set up Build->Configuration Manager->Active solution configuration->ReleaseSingleDLL (You can also select ReleaseDoubleDLL if you want to compile ODE with double precision)
@@ -45,6 +45,8 @@ All libraries should be unpacked in C:\library. This enables Cmake to find the l
 
 4. DevIL library
      - Download [DevIL SDK library](http://openil.sourceforge.net/download.php) (actual 1.7.8) for Windows and unzip to the C:\library\devil  
+     - I used DevIL 1.8.9 32.bit without unicode  
+
 
 5. Freetype2 library
     - Download [Freetype2](http://gnuwin32.sourceforge.net/packages/freetype.htm) (complete package, actual 2.3.5.1) and install to C:\library. 
@@ -59,7 +61,7 @@ All libraries should be unpacked in C:\library. This enables Cmake to find the l
    - Download [QT 4.8.4](https://download.qt.io/archive/qt/4.8/4.8.4/) and install it somewhere
 
 ### Configuring CMake for Spark ###
-I used the GUI Version of CMake. You have to compile two project: spark and rcssserver3d. You need to compile spark first. In CMake set the source path to `<Path to SimSpark-SPL Repo>/trunk/spark` and the build path to `<Path to SimSpark-SPL Repo>/trunk/spark/build`
+I used the GUI Version of CMake. You have to compile two project: spark and rcssserver3d. You need to compile spark first. In CMake set the source path to `<Path to SimSpark-SPL Repo>/spark` and the build path to `<Path to SimSpark-SPL Repo>/spark/build`
 
 - Set the path to the Ruby lib  
 - Set the paths to the boost libs. 
