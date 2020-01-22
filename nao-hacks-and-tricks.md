@@ -16,7 +16,7 @@ This files are **NOT** deleted after a factory reset. Deleting those files trigg
 Some more or less usefull tools are to be found at /opt/aldebaran/bin
 
 ## Nao V6 Stuff
-[Nao V6](Nao V6)
+[Nao V6](Nao-V6)
 
 
 
