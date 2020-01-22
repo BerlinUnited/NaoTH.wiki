@@ -9,11 +9,5 @@
 4. [Set up the Binary on the Nao](Setup-the-Binary-on-the-Nao)
 5. [Simspark Setup](Simspark-Setup)
 
-### NaoTH Tutorials ###  
-**Setup**  
-[BuildYourOwnCrossCompiler](BuildYourOwnCrossCompiler)  
-[Git-Hooks](Git-Hooks)  
-[Compile C/C++ for Nao](Compile-C&Cpp-for-the-Nao)  
-
 **Basic Tutorials**  
 [Create a Module](Create-a-Module)  
