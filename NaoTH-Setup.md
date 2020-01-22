@@ -9,4 +9,5 @@ This setup routine was tested with Windows 7, Windows 8.1, Ubuntu 16.04.1 LTS(64
 [MacOS Setup](MacOS-Setup)
 
 ---------
-[Experimental VS Code Setup](vs-code)
+[Experimental VS Code Setup](vs-code)  
+[Experimental Clang for Windows](Clang for Windows)  

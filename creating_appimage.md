@@ -5,9 +5,14 @@ https://appimage.org/
 
 Useful example AppImage-Howto: https://www.booleanworld.com/creating-linux-apps-run-anywhere-appimage/
 
-To create an AppImage for Simspark i've basically used the following description vor creating an AppImage:  
+To create an AppImage for Simspark i've basically used the following description for creating an AppImage:  
 https://github.com/AppImage/AppImageKit/wiki/Creating-AppImages#6-manually-create-an-appdir
 
+## Variant # 1
+- installed all necessary libraries and requrirements for simspark
+- used the script for compiling an appimage: [simspark.sh](uploads/2f355944a77af30611c96551186f9c02/simspark.sh)
+
+## Variant # 2
 To get a "clean" environment for "installing" (compiling) the Simspark binary i used a chroot environment and pulled all necessary files from there.
 For the chroot environment i used this script:  
 https://github.com/boolean-world/appimage-resources/blob/master/tempenv.sh
