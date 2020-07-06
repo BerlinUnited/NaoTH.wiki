@@ -12,3 +12,4 @@ Short overview of the NaoTH project for newcomers:
 ### Tutorials 
 [Create a Module](Create-a-Module)  
 [GoPro Usage](GoPro-Usage)  
+[Keyframe Files](Keyframe-Files)
