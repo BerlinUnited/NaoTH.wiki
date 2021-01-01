@@ -132,7 +132,7 @@ Now you can start the `naoth` from the home directory, i.e.,
 You should see the output of the naoth and the ears should stop rotating.
 Now you can connect to the robot with RobotControl etc.
 
-## Configs ##
+## Configs - NAOqi 2.1 [ NAO V5 & V4 ] ##
 After the modification your files should look somehow like this:
 ```sh
 # autoload.ini
