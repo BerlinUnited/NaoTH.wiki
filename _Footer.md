@@ -1,1 +1,1 @@
-© Copyright 2020, Berlin United - Nao Team Humboldt
+© Copyright 2021, Berlin United - Nao Team Humboldt
