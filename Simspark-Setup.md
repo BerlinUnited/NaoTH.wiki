@@ -2,4 +2,3 @@
 
 [Linux Setup](Simspark-Linux-Setup)
 
-[MacOS Setup](Simspark-MacOS-Setup)  Todo
