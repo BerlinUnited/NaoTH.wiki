@@ -1,4 +1,22 @@
-## Simspark Setup ##
+## (1) Use WSL 2 + Appimage
+**Install required packages in Ubuntu WSL:**  
+- `sudo apt install libglu1`
+- `sudo apt install liblcms2-dev`
+- `sudo apt install mesa-utils`
+
+**Install X-Server in Windows:**  
+- Install [VcXsrv Windows X Server](https://sourceforge.net/projects/vcxsrv/)
+
+**Setup X-Server connection:**
+- run `export DISPLAY=$(cat /etc/resolv.conf | grep nameserver | awk '{print $2}'):0` inside your WSL console. You can also add this line to your .bashrc file.
+- start x-server with -ac, that makes sure to disable the access control. Alternatively there might be checkbox dialog when running VcXsrv via XLaunch.
+
+**Run Simspark:**  
+- download one of the precompiled AppImages with the -gl Flag in the name: https://github.com/BerlinUnited/SimSpark-SPL/releases
+- make the AppImage executable `chmod a+x ./Linux.Simspark_v*.AppImage`
+- run simspark by excuting the appimage file
+
+## (2) Use prebuild binaries ##
    - Download [Simspark](http://www2.informatik.hu-berlin.de/~naoth/ressources/simulator) and extract it to `<NaoTH-Projekt>/Simspark` 
        - use SimsparkSPL 07.exe
    - copy naosoccerspl.rb to `C:\Users\<usr>\.simspark`
@@ -7,7 +25,7 @@
    - see how to use Simspark [here](https://gitlab.informatik.hu-berlin.de/berlinunited/NaoTH-2018/wikis/SimsparkTutorial)
 
    
-## How I compiled Simspark ##
+## (3) Compile Simspark ##
 
 This guide is based on the official docs from the Simspark Wiki. 
 
