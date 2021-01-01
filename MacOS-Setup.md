@@ -2,7 +2,7 @@
 ## Compile the project (macOS) ##
 Install the following software with the package manager of your choice 
 (examples given in [MacPorts](http://www.macports.org))
-  - [Java (JDK) 8](http://www.oracle.com/technetwork/java/javase/downloads/index.html)
+  - [Java (JDK)](http://www.oracle.com/technetwork/java/javase/downloads/index.html)
   - gcc, g++ and make: `xcode-select --install`
   - cmake: `sudo port install cmake`
   - zlib: `sudo port install zlib`
