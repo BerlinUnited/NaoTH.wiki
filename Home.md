@@ -6,8 +6,7 @@ Short overview of the NaoTH project for newcomers:
 3. [Compile XABSL Behavior](How-to-compile-XABSL-Behavior)
 4. [Set up the Binary on the Nao](Setup-the-Binary-on-the-Nao)
 5. [Simspark Setup](Simspark-Setup)
-6. [LogsimulatorJNI](LogsimulatorJNI)
-7. [NAO Hacks and Tricks](nao-hacks-and-tricks)
+6. [NAO Hacks and Tricks](nao-hacks-and-tricks)
 
 ### Tutorials 
 [Create a Module](Create-a-Module)  
