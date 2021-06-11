@@ -1,9 +1,8 @@
-TODO: Link to xabsl website is dead  
 TODO: insert images of current xabsleditor  
 TODO: explain the different sections in agent.xabsl - also explain them in a comment in agent.xabsl  
 TODO: ref to help pages in xabsleditor  
 --------------------
-XABSL stands for [Extensible Agent Behavior Specification Language](https://www.sim.informatik.tu-darmstadt.de/xabsl/). The behavior for the agents in NaoTH is written in XABSL. It has to be compiled before it can be used. When you have a fresh installed NaoTH-Project the XABSL behavior is not build, thus, the robot will do nothing because of missing behavior file. The compilation process is the same for all platforms. Here a step by step description how to create it:
+XABSL stands for [Extensible Agent Behavior Specification Language](https://www.sim.informatik.tu-darmstadt.de/xabsl/). The behavior for the agents in NaoTH is written in XABSL. It has to be compiled before it can be used. When you have a fresh installed NaoTH-Project the XABSL behavior is not build, thus, the robot will do nothing because of missing behavior file. The compilation process is the same for all platforms. Here is a step by step description how to create it:
 
 ## XabslEditor ##
 
